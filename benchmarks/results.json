@@ -1,0 +1,20 @@
+{
+  "commit": "e508e69d2a69f849167ed29201eb42581d41e841",
+  "measurement_scope": "Sequential in-process FastAPI TestClient calls, local SQLite, simulated model and immediate mocked timeouts. Draft request time includes persistence. Human time, networking, live model latency, and production throughput are outside scope.",
+  "fictional_sponsors": 24,
+  "simulated_drafts_generated": 24,
+  "evidence_links_matched": 144,
+  "incomplete_commitments_flagged": 48,
+  "canceled_commitments_excluded": 24,
+  "test_approvals_persisted": 24,
+  "mocked_provider_timeouts": 24,
+  "fallback_templates_generated": 24,
+  "simulated_draft_request_latency": {
+    "median_ms": 3.06,
+    "p95_ms": 9.37
+  },
+  "fallback_request_latency_after_immediate_mock_failure": {
+    "median_ms": 3.02,
+    "p95_ms": 3.55
+  }
+}

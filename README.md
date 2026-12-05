@@ -1,6 +1,20 @@
 # Heirs of Afrika Partnership Hub
 
-A private full-stack and AI engineering portfolio project for the International Women of Power sponsorship workflow. Prospective sponsors submit inquiries. Staff handle follow-up, record commitments, see which records drive event metrics, and approve evidence-linked sponsor recaps. The demo uses fictional contacts, organizations, amounts, and proof URLs.
+A full-stack and AI engineering portfolio project for the International Women of Power sponsorship workflow. Prospective sponsors submit inquiries. Staff handle follow-up, record commitments, see which records drive event metrics, and approve evidence-linked sponsor recaps. The demo uses fictional contacts, organizations, amounts, and proof URLs.
+
+## What the demo proved
+
+A local benchmark processed **24 fictional sponsors** using the simulated recap provider and a disposable SQLite database.
+
+| Measure | Verified result |
+| --- | --- |
+| Recap drafting | **24 of 24** sponsors got a draft. |
+| Evidence matching | **144 of 144** proof links matched their source records. |
+| Follow-up visibility | **48 of 48** incomplete commitments were flagged for review. |
+| Approval persistence | **24 of 24** test approvals persisted in SQLite. |
+| Provider failure | **24 of 24** mocked timeouts produced a plain-template recap with the same evidence. |
+
+These figures measure the demo workflow. Staff time savings and on-time recap delivery are proposed pilot metrics. [Impact brief and pilot scorecard](docs/impact-brief.md) · [Raw benchmark results](benchmarks/results.json) · [Reproduce the benchmark](docs/impact-brief.md#reproduce-the-benchmark)
 
 ## Screenshots
 
