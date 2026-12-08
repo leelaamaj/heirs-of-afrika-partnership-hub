@@ -1,7 +1,7 @@
 from datetime import date
 from typing import Annotated, Literal, Optional
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field, HttpUrl, StringConstraints, model_validator
+from pydantic import AfterValidator, BaseModel, ConfigDict, EmailStr, Field, HttpUrl, StringConstraints, model_validator
 
 
 def text(minimum, maximum):
@@ -50,18 +50,25 @@ class PartnershipUpdate(Input):
         return self
 
 
+def without_credentials(url: HttpUrl) -> HttpUrl:
+    if url.username or url.password:
+        raise ValueError("Use a proof URL without embedded credentials.")
+    return url
+
+
+ProofUrl = Annotated[HttpUrl, AfterValidator(without_credentials)]
+
+
 class DeliverableInput(Input):
     title: Annotated[str, text(1, 140)]
     status: Status = "Planned"
     owner_id: Optional[Id] = None
     due_on: Optional[date] = None
-    proof_url: Optional[HttpUrl] = None
+    proof_url: Optional[ProofUrl] = None
     notes: Annotated[str, text(0, 1000)] = ""
 
     @model_validator(mode="after")
     def delivered_proof(self):
-        if self.proof_url and (self.proof_url.username or self.proof_url.password):
-            raise ValueError("Use a proof URL without embedded credentials.")
         if self.status == "Delivered" and self.proof_url is None:
             raise ValueError("Enter an HTTP or HTTPS proof link before marking delivered.")
         return self

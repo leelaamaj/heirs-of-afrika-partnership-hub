@@ -2,7 +2,7 @@ from typing import Annotated, Optional
 
 import httpx
 from fastapi import APIRouter, Depends, HTTPException
-from pydantic import HttpUrl, TypeAdapter, ValidationError
+from pydantic import TypeAdapter, ValidationError
 from sqlalchemy import select, text
 
 from .auth import CurrentStaff, Db
@@ -10,11 +10,11 @@ from .deliverables import get_deliverables
 from .models import Partnership, Recap, utc_now
 from .recap_provider import PROMPT_VERSION, RecapProvider, get_provider, verify_claims
 from .records import add_activity, find, update_record, view
-from .schemas import RecapEdit, RecapRequest, Revision
+from .schemas import ProofUrl, RecapEdit, RecapRequest, Revision
 
 router = APIRouter(prefix="/api")
 Provider = Annotated[Optional[RecapProvider], Depends(get_provider)]
-proof_parser = TypeAdapter(HttpUrl)
+proof_parser = TypeAdapter(ProofUrl)
 
 
 def evidence_for(db, partnership_id):
@@ -26,8 +26,6 @@ def evidence_for(db, partnership_id):
         if not reason:
             try:
                 proof = proof_parser.validate_python(row.proof_url)
-                if proof.username or proof.password:
-                    reason = "Missing valid proof link"
             except ValidationError:
                 reason = "Missing valid proof link"
         if reason:
